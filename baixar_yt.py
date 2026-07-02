@@ -58,11 +58,12 @@ def menu():
 
 
 def main():
-    pasta_download = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Downloads")
+    pasta_download = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "Downloads"
+    )
     usar_cookies = False
 
-    if not os.path.exists(pasta_download):
-        os.makedirs(pasta_download)
+    os.makedirs(pasta_download, exist_ok=True)
 
     while True:
         menu()
@@ -126,7 +127,7 @@ def main():
 
         # Configuração do yt-dlp
         opcoes = {
-            "outtmpl": f"{pasta_download}/%(title)s.%(ext)s",
+            "outtmpl": os.path.join(pasta_download, "%(title)s.%(ext)s"),
             "merge_output_format": "mp4",
             "progress_hooks": [
                 lambda d: (
