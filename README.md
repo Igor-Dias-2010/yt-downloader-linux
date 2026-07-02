@@ -15,25 +15,40 @@ Downloader simples e poderoso de vídeos do YouTube feito em Python.
 
 ## Como instalar
 
+1. Clique em **Code** → **Download ZIP**.
+2. Extraia o arquivo.
+
 ### Debian, Ubuntu, Linux Mint, Pop!\_OS, Zorin OS, Elementary OS e Kali Linux
 
 ```bash
 sudo apt update
-sudo apt install -y python3 python3-pip
-pip3 install -r requirements.txt && echo 'Instalado com sucesso✅'
+sudo apt install -y python3 python3-pip python3-venv
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+pip install -r requirements.txt && echo 'Instalado com sucesso✅'
 ```
 
 ### Fedora
 
 ```bash
 sudo dnf install -y python3 python3-pip
-pip3 install -r requirements.txt && echo 'Instalado com sucesso✅'
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+pip install -r requirements.txt && echo 'Instalado com sucesso✅'
 ```
 
 ### Arch Linux, EndeavourOS e Manjaro
 
 ```bash
 sudo pacman -S python python-pip
+
+python -m venv .venv
+source .venv/bin/activate
+
 pip install -r requirements.txt && echo 'Instalado com sucesso✅'
 ```
 
@@ -41,10 +56,22 @@ pip install -r requirements.txt && echo 'Instalado com sucesso✅'
 
 ```bash
 sudo zypper install python313 python313-pip
-pip3 install -r requirements.txt && echo 'Instalado com sucesso✅'
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+pip install -r requirements.txt && echo 'Instalado com sucesso✅'
 ```
 
+> **Obs.:** Sempre que abrir um novo terminal para usar o programa, ative novamente o ambiente virtual:
+>
+> ```bash
+> source .venv/bin/activate
+> ```
+
 ## Executar o programa
+
+**Abra um terminal da pasta do projeto**
 
 ### Debian, Ubuntu, Linux Mint, Pop!\_OS, Zorin OS, Elementary OS, Kali Linux, Fedora e openSUSE
 
@@ -133,8 +160,6 @@ O `yt-dlp` utiliza um runtime JavaScript para obter compatibilidade total com o 
 curl -fsSL https://deno.land/install.sh | sh
 ```
 
-Após a instalação, feche e abra novamente o terminal.
-
 Adicione o Deno ao PATH da sessão atual:
 
 ```bash
@@ -150,3 +175,4 @@ deno --version
 Se aparecer a versão do Deno, está tudo pronto.
 
 > **Sem o Deno**, alguns vídeos podem não baixar corretamente, alguns formatos podem ficar indisponíveis e avisos podem aparecer durante a execução do programa.
+> **Obs.:** Para não precisar executar `export PATH="$HOME/.deno/bin:$PATH"` toda vez que abrir um novo terminal, adicione essa linha ao arquivo `~/.bashrc` ou `~/.zshrc` e reinicie o terminal.
