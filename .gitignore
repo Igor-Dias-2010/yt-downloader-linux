@@ -1,0 +1,12 @@
+# Pastas ignoradas
+__pycache__/
+*.pyc
+*.pyo
+
+# Arquivos sensíveis
+cookies.txt
+.env
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
